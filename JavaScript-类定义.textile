@@ -1,15 +1,13 @@
-<pre><code>		function Apple(name) {
-			var self = this instanceof Apple ? this : Object.create(Apple.prototype);
-			self.name = name;
-			return self;
-			/*
-			if (this instanceof Apple) {
-				this.name = name;
-			} else {
-				return new Apple();
-			}*/
-		}
-
-		Apple.prototype.eat = function() {
-			log('Eating ' + this.name);
-		};</code></pre>
+<pre><code>function ClassName(name) {
+    var self = this instanceof ClassName ? this : Object.create(ClassName.prototype);
+    self.name = name;
+    return self;
+    
+    /*
+    if (this instanceof ClassName) {
+        this.name = name;
+    } else {
+        return new ClassName();
+    }*/
+};
+</code></pre>
