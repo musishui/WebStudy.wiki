@@ -7,7 +7,7 @@
     if (this instanceof ClassName) {
         this.name = name;
     } else {
-        return new ClassName();
+        return new ClassName(name);
     }*/
 };
 </code></pre>
