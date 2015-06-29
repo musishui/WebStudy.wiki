@@ -1,4 +1,4 @@
-`Handlebars.registerHelper("convertToArray", function (ctx, pattern, options) {
+Handlebars.registerHelper("convertToArray", function (ctx, pattern, options) {
     var obj = $.extend({}, ctx);
     var keys = pattern.split(".");
     var arr = convertToArray(obj, keys, 0);
@@ -64,4 +64,4 @@ function compare(v1, v2) {
         return -1;
     }
 
-}`
+}
