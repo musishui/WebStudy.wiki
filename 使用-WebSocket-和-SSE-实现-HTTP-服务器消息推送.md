@@ -6,6 +6,8 @@ SSE 是 Server-Sent Events 的简称， 是一种服务器端到客户端(浏览
 
 ## SSE&WebSocket
 
+![](http://7xpub5.com1.z0.glb.clouddn.com/ajax-webSocket-sse.png)
+
 SSE与WebSocket有相似功能，都是用来建立浏览器与服务器之间的通信渠道。两者的区别在于：
 
 + WebSocket是全双工通道，可以双向通信，功能更强；SSE是单向通道，只能服务器向浏览器端发送。
