@@ -15,6 +15,6 @@ SSE与WebSocket有相似功能，都是用来建立浏览器与服务器之间�
 + SSE是一个轻量级协议，相对简单；WebSocket是一种较重的协议，相对复杂。
 + SSE默认支持断线重连，WebSocket则需要额外部署。
 + SSE支持自定义发送的数据类型。
-+ SSE不支持CORS 参数url就是服务器网址，必须与当前网页的网址在同一个网域（domain），而且协议和端口都必须相同。WebSocket支持 
++ SSE不支持CORS，参数url就是服务器网址，必须与当前网页的网址在同一个网域（domain），而且协议和端口都必须相同。WebSocket支持 
 
 
