@@ -4,4 +4,15 @@ WebSocket是HTML5开始提供的一种在单个 TCP 连接上进行全双工通�
 
 SSE 是 Server-Sent Events 的简称， 是一种服务器端到客户端(浏览器)的单项消息推送。对应的浏览器端实现 Event Source 接口被制定为HTML5 的一部分。不过现在IE不支持该技术。相比于 WebSocket，SSE 简单很多，服务器端和客户端工作量都要小很多、简单很多，同时实现的功能也要有局限。
 
-## ajax轮询、WebSocket和SSE对比
+## SSE&WebSocket
+
+SSE与WebSocket有相似功能，都是用来建立浏览器与服务器之间的通信渠道。两者的区别在于：
+
++ WebSocket是全双工通道，可以双向通信，功能更强；SSE是单向通道，只能服务器向浏览器端发送。
++ WebSocket是一个新的协议，需要服务器端支持；SSE则是部署在 HTTP协议之上的，现有的服务器软件都支持。
++ SSE是一个轻量级协议，相对简单；WebSocket是一种较重的协议，相对复杂。
++ SSE默认支持断线重连，WebSocket则需要额外部署。
++ SSE支持自定义发送的数据类型。
++ SSE不支持CORS 参数url就是服务器网址，必须与当前网页的网址在同一个网域（domain），而且协议和端口都必须相同。WebSocket支持 
+
+
