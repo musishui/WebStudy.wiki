@@ -17,4 +17,38 @@ SSE与WebSocket有相似功能，都是用来建立浏览器与服务器之间�
 + SSE支持自定义发送的数据类型。
 + SSE不支持CORS，参数url就是服务器网址，必须与当前网页的网址在同一个网域（domain），而且协议和端口都必须相同。WebSocket支持 
 
+## WebSocket
+
+### API
+
+
+## SSE
+
+### API
+
+``` IDL
+[Constructor(DOMString url, optional EventSourceInit eventSourceInitDict)]
+interface EventSource : EventTarget {
+  readonly attribute DOMString url;
+  readonly attribute boolean withCredentials;
+
+  // ready state
+  const unsigned short CONNECTING = 0;
+  const unsigned short OPEN = 1;
+  const unsigned short CLOSED = 2;
+  readonly attribute unsigned short readyState;
+
+  // networking
+  attribute EventHandler onopen;
+  attribute EventHandler onmessage;
+  attribute EventHandler onerror;
+
+  void close();
+};
+
+dictionary EventSourceInit {
+  boolean withCredentials = false;
+};
+```
+
 
