@@ -51,4 +51,45 @@ dictionary EventSourceInit {
 };
 ```
 
+### 示例
+
+浏览器端代码
+``` javascript
+// index.js
+var source = new EventSource('/stream');
+source.onmessage = function(event) {
+  var message = event.data; 
+  // do stuff based on received message 
+};
+```
+服务器端代码（nodejs）
+``` javascript
+var express = require('express')
+var fs = require('fs')
+var app = express()
+
+app.get('/stream', (req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    "Connection": "keep-alive"
+  });
+
+  var interval = setInterval(function () {
+    res.write("data: " + (new Date()) + "\n\n");
+  }, 1000);
+
+  req.connection.addListener("close", function () {
+    clearInterval(interval);
+  }, false);
+})
+
+app.listen(9999, (err) => {
+  if (err) {
+    console.log(err)
+    return
+  }
+  console.log('listening on port 9999')
+})
+```
 
