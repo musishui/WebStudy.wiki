@@ -17,12 +17,9 @@ SSE与WebSocket有相似功能，都是用来建立浏览器与服务器之间�
 + SSE支持自定义发送的数据类型。
 + SSE不支持CORS，参数url就是服务器网址，必须与当前网页的网址在同一个网域（domain），而且协议和端口都必须相同。WebSocket支持 
 
-## WebSocket
-
-### API
 
 
-## SSE
+## 客户端 EventSource
 
 ### API
 
@@ -50,6 +47,45 @@ dictionary EventSourceInit {
   boolean withCredentials = false;
 };
 ```
+
+### 基本用法
+
+1. 创建EventSource 实例
+
+``` javascript
+var source = new EventSource(url)
+```
+2. 事件监听
+
+``` javascript
+// 建立连接后，触发`open` 事件
+source.onopen = (event)=>{
+  // ...
+}
+
+// 收到消息，触发`message` 事件
+source.onmessage = (event)=>{
+  // ...
+}
+
+// 发生错误，触发`error` 事件
+source.onerror = (event)=>{
+  // ...
+}
+
+// 自定义事件
+source.addEventListener('eventName', event => {
+  // ...
+}, false)
+```
+
+3. 关闭连接
+
+``` javascript
+source.close()
+```
+
+
 
 ### 示例
 
