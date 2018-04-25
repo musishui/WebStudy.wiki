@@ -85,9 +85,29 @@ source.addEventListener('eventName', event => {
 source.close()
 ```
 
+## 服务器端开发（nodejs为例）
 
+### 响应头设置
+SSE的相应，需要设置如下的Http头信息
+```
+Content-Type: text/event-stream
+Cache-Control: no-cache
+Connection: keep-alive
+```
+第一行，`Content-Type` 指定的 `MIME` 类型必须为 `text/event-stream`
 
-### 示例
+### 消息格式
+SSE 推送的消息必须是`UTF-8`编码的纯文本。每次推送有若干个事件消息组成，每个事件消息之间用两个换行（`\n\n`）分割。每个事件消息又有若干行组成，每行格式以键值对形式组成：
+```
+[key]: value\n
+```
+`key` 有一下几个值可取
++ data: 消息内容
++ event: 消息事件名称，默认为 message，浏览器可以用 `addEventListener()`监听该事件。
++ id: 消息编号。浏览器用lastEventId属性读取这个值。一旦连接断线，浏览器会发送一个 HTTP 头，里面包含一个特殊的Last-Event-ID头信息，将这个值发送回来，用来帮助服务器端重建连接。因此，这个头信息可以被视为一种同步机制
++ retry: 浏览器重新发起连接的时间间隔。
+
+## 示例
 
 浏览器端代码
 ``` javascript
