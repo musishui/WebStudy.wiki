@@ -85,7 +85,7 @@ source.addEventListener('eventName', event => {
 source.close()
 ```
 
-## 服务器端开发（nodejs为例）
+## 服务器端开发
 
 ### 响应头设置
 SSE的相应，需要设置如下的Http头信息
